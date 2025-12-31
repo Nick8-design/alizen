@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Her</title>
+    <link rel="icon" type="image/svg+xml" href="media/img9.jpg">
+    <style type="text/css">
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            height: 100vh;
+            backdrop-filter: blur(1px) brightness(0.7);
+            background: url(media/img16.jpg);
+            background-size: cover;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .image-container {
+            position: relative;
+            width: 60vw;
+            height: 60vw;
+            transform: perspective(90vw) rotateY(0deg);
+            transform-style: preserve-3d;
+            animation: autoRotate 10s linear infinite; 
+        }
+
+        .image-container span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotateY(calc(var(--i) * var(--n))) translate(100px);  transform-origin: center;
+            transform-style: preserve-3d;
+            box-reflect: below 0px linear-gradient(transparent, transparent, #004);
+        }
+
+        .image-container span img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+      
+        @keyframes autoRotate {
+            from {
+                transform: perspective(90vw) rotateY(0deg);
+            }
+            to {
+                transform: perspective(90vw) rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/msg/message.html"> 
+    
+    <div class="image-container">
+       <span style="--i: 1"><img src="media/img8.jpg" alt="Img1">  </span>
+
+       <span style="--i: 2"><img src="media/img7.jpg" alt="Img5"></span>
+        <span style="--i: 3"><img src="media/img3.jpg" alt="Img3"></span>
+        <span style="--i: 4"><img src="media/img4.jpg" alt="Img4"></span>
+        <span style="--i: 5"><img src="media/img1.jpg" alt="Img5"></span>
+       
+        <span style="--i: 6"><img src="media/img10.jpg" alt="Img5"> </span>
+        <span style="--i: 7"><img src="media/img12.jpg" alt="Img5"> </span>
+        <span style="--i: 8"><img src="media/img14.jpg" alt="Img5"> </span>
+        <span style="--i: 9"><img src="media/img9.jpg" alt="Img5"> </span>
+        <span style="--i: 10"><img src="media/img15.jpg" alt="Img5"> </span>
+        <!-- <span style="--i: 16"><img src="media/img16.jpg" alt="Img5"> </span> -->
+    </div>
+
+</a>
+
+    <script>
+        const box = document.querySelector(".image-container");
+        const images = box.querySelectorAll("span");
+        const n = images.length;
+        const rotationDegree = 360 / n;
+        const constant = 150;
+
+        let boxSize = (constant / n) >= 10 ? (constant / n) + "vw" : "10vw";
+        box.style.width = box.style.height = boxSize;
+
+        images.forEach(image => {
+            image.style.setProperty("--n", rotationDegree + "deg");
+        });
+
+       
+    </script>
+</body>
+</html>
+
+
+

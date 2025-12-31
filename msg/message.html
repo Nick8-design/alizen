@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year 2026 💖 Alizen</title>
+  <link rel="icon" type="image/svg+xml" href="media/img9.jpg">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom, #2b0033, #000);
+      perspective: 1000px;
+    }
+
+    .galaxy {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      transform-style: preserve-3d;
+      animation: rotate 60s infinite linear;
+    }
+
+    @keyframes rotate {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
+
+    .star {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, white, transparent);
+      border-radius: 50%;
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.6; }
+    }
+
+    .comet {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      background: linear-gradient(to right, white, transparent);
+      border-radius: 50%;
+      animation: shoot 5s infinite ease-in-out;
+    }
+
+    @keyframes shoot {
+      0% {
+        opacity: 0;
+        transform: translate3d(-100px, -100px, -200px) scale(0.5);
+      }
+      50% {
+        opacity: 1;
+        transform: translate3d(50vw, 50vh, 200px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(100vw, 100vh, 400px) scale(0.1);
+      }
+    }
+
+    .hoverable {
+      position: absolute;
+      color: white;
+      font-size: 1.4rem;
+      font-weight: bold;
+      cursor: pointer;
+      animation: float 4s infinite ease-in-out;
+      transition: transform 0.5s;
+      text-align: center;
+      max-width: 300px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hoverable:hover {
+      transform: scale(1.5) rotateZ(360deg);
+      color: #ff66cc;
+      text-shadow: 0 0 25px #ff66cc;
+    }
+
+    .goodnight {
+      position: fixed;
+      bottom: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.2rem;
+      color: white;
+      text-align: center;
+      text-shadow: 0 0 20px #ff99cc;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.8; }
+      to { opacity: 1; text-shadow: 0 0 50px #ff66cc; }
+    }
+
+    .marquee {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      padding: 12px 0;
+      font-size: 1.2rem;
+      overflow: hidden;
+    }
+
+    .marquee span {
+      display: inline-block;
+      white-space: nowrap;
+      animation: scroll 35s linear infinite;
+    }
+
+    @keyframes scroll {
+      from { transform: translateX(100%); }
+      to { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="galaxy" id="galaxy"></div>
+
+  <div class="goodnight">
+    Happy New Year 2026, my love Alizen 💖<br>
+    This year begins with you in my heart and forever in my dreams.
+  </div>
+
+  <div class="marquee">
+    <span>
+      ✨ New year, same love — only deeper. |
+      💕 Every moment with you is my favorite memory. |
+      🌙 May 2026 bring us laughter, growth, adventures, and endless love. |
+      💫 You are my today, my tomorrow, my always — Alizen.
+    </span>
+  </div>
+
+  <script>
+    const galaxy = document.getElementById("galaxy");
+
+    function generateStars(count) {
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.transform = `translateZ(${Math.random() * 500}px)`;
+        galaxy.appendChild(star);
+      }
+    }
+
+    function generateComets(count) {
+      for (let i = 0; i < count; i++) {
+        const comet = document.createElement("div");
+        comet.className = "comet";
+        comet.style.left = `${Math.random() * 100}vw`;
+        comet.style.top = `${Math.random() * 100}vh`;
+        comet.style.animationDelay = `${Math.random() * 8}s`;
+        galaxy.appendChild(comet);
+      }
+    }
+
+    function addHoverables() {
+      const messages = [
+        "Alizen, you are my favorite beginning and my sweetest future 💕",
+        "Every smile of yours lights up my universe ✨",
+        "In 2026, I choose you — again and again 💖",
+        "You turned ordinary days into unforgettable memories 🌸",
+        "No matter where life takes us, my heart knows your name 💫"
+      ];
+
+      messages.forEach((msg, i) => {
+        const hoverable = document.createElement("div");
+        hoverable.className = "hoverable";
+        hoverable.style.left = `${(i + 1) * 18}vw`;
+        hoverable.style.top = `${Math.random() * 75}vh`;
+        hoverable.textContent = msg;
+        galaxy.appendChild(hoverable);
+      });
+    }
+
+    generateStars(220);
+    generateComets(25);
+    addHoverables();
+  </script>
+
+</body>
+</html>
